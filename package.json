@@ -1,0 +1,166 @@
+{
+  "name": "antigravity-git",
+  "displayName": "Antigravity Git Manager",
+  "description": "Full Git lifecycle management with multi-account auth for GitHub, GitLab and Bitbucket.",
+  "version": "1.1.3",
+  "publisher": "antigravity",
+  "icon": "resources/icon.png",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["SCM Providers", "Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./src/main.js",
+  "contributes": {
+    "commands": [
+      { "command": "antigravity.addAccount",      "title": "AG Git: Add Account",            "icon": "$(add)" },
+      { "command": "antigravity.switchAccount",   "title": "AG Git: Manage Accounts",        "icon": "$(person)" },
+      { "command": "antigravity.activateAccount", "title": "AG Git: Activate Account",       "icon": "$(check)" },
+      { "command": "antigravity.removeAccount",   "title": "AG Git: Remove Account",         "icon": "$(trash)" },
+      { "command": "antigravity.refreshAccounts", "title": "AG Git: Refresh Accounts",       "icon": "$(refresh)" },
+      { "command": "antigravity.checkoutBranch",  "title": "AG Git: Checkout Branch",        "icon": "$(git-branch)" },
+      { "command": "antigravity.refreshBranches", "title": "AG Git: Refresh Branches",       "icon": "$(refresh)" },
+      { "command": "antigravity.setRepoAccount",  "title": "AG Git: Set Account for Repo",   "icon": "$(person-add)" },
+      { "command": "antigravity.commitFile",      "title": "AG Git: Commit File",            "icon": "$(git-commit)" },
+      { "command": "antigravity.rollbackFile",    "title": "AG Git: Rollback File",          "icon": "$(discard)" },
+      { "command": "antigravity.diffFile",        "title": "AG Git: View Diff",              "icon": "$(diff)" },
+      { "command": "antigravity.pullProject",     "title": "AG Git: Pull",                   "icon": "$(repo-pull)" },
+      { "command": "antigravity.pushProject",     "title": "AG Git: Push",                   "icon": "$(repo-push)" },
+      { "command": "antigravity.commitAll",       "title": "AG Git: Commit (staged)",        "icon": "$(git-commit)" },
+      { "command": "antigravity.openStaging",     "title": "AG Git: Open Staging Area",      "icon": "$(list-unordered)" },
+      { "command": "antigravity.merge",           "title": "AG Git: Merge Branch",           "icon": "$(git-merge)" },
+      { "command": "antigravity.resetProject",    "title": "AG Git: Reset / Rollback",       "icon": "$(history)" },
+      { "command": "antigravity.manageBranches",  "title": "AG Git: Manage Branches",        "icon": "$(git-branch)" },
+      { "command": "antigravity.showHistory",     "title": "AG Git: Show History",           "icon": "$(history)" },
+      { "command": "antigravity.showFileHistory", "title": "AG Git: Show File History",      "icon": "$(history)" }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "antigravity.fileSubmenu",
+          "group": "antigravity@1",
+          "when": "resourceScheme == 'file' && !explorerResourceIsFolder"
+        },
+        {
+          "submenu": "antigravity.dirSubmenu",
+          "group": "antigravity@1",
+          "when": "explorerResourceIsFolder"
+        }
+      ],
+      "editor/context": [
+        { "command": "antigravity.commitFile",      "group": "antigravity@1" },
+        { "command": "antigravity.rollbackFile",    "group": "antigravity@2" },
+        { "command": "antigravity.diffFile",        "group": "antigravity@3" },
+        { "command": "antigravity.showFileHistory", "group": "antigravity@4" }
+      ],
+      "antigravity.fileSubmenu": [
+        { "command": "antigravity.commitFile",      "group": "1_file@1" },
+        { "command": "antigravity.rollbackFile",    "group": "1_file@2" },
+        { "command": "antigravity.diffFile",        "group": "1_file@3" },
+        { "command": "antigravity.showFileHistory", "group": "1_file@4" }
+      ],
+      "antigravity.dirSubmenu": [
+        { "command": "antigravity.pullProject",    "group": "1_project@1" },
+        { "command": "antigravity.pushProject",    "group": "1_project@2" },
+        { "command": "antigravity.commitAll",      "group": "1_project@3" },
+        { "command": "antigravity.openStaging",    "group": "1_project@4" },
+        { "command": "antigravity.showHistory",    "group": "1_project@5" },
+        { "command": "antigravity.merge",          "group": "2_branch@1" },
+        { "command": "antigravity.manageBranches", "group": "2_branch@2" },
+        { "command": "antigravity.resetProject",   "group": "3_danger@1" }
+      ],
+      "view/title": [
+        {
+          "command": "antigravity.addAccount",
+          "when": "view == antigravity.accountsView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "antigravity.refreshAccounts",
+          "when": "view == antigravity.accountsView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "antigravity.refreshBranches",
+          "when": "view == antigravity.branchView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "antigravity.manageBranches",
+          "when": "view == antigravity.branchView",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "antigravity.activateAccount",
+          "when": "view == antigravity.accountsView && viewItem == accountInactive",
+          "group": "inline@1"
+        },
+        {
+          "command": "antigravity.removeAccount",
+          "when": "view == antigravity.accountsView && viewItem =~ /^account/",
+          "group": "inline@2"
+        },
+        {
+          "command": "antigravity.checkoutBranch",
+          "when": "view == antigravity.branchView && viewItem == branchLocal",
+          "group": "inline@1"
+        },
+        {
+          "command": "antigravity.setRepoAccount",
+          "when": "view == antigravity.branchView && viewItem == repo",
+          "group": "inline@1"
+        }
+      ]
+    },
+    "submenus": [
+      { "id": "antigravity.fileSubmenu", "label": "Antigravity Git (File)" },
+      { "id": "antigravity.dirSubmenu",  "label": "Antigravity Git (Project)" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "antigravity-git",
+          "title": "Antigravity Git",
+          "icon": "resources/git-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "antigravity-git": [
+        { "id": "antigravity.accountsView", "name": "Connected Accounts" },
+        { "id": "antigravity.branchView",   "name": "Branches" }
+      ]
+    },
+    "configuration": {
+      "title": "Antigravity Git",
+      "properties": {
+        "antigravity.git.defaultBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Default branch name for new repositories."
+        },
+        "antigravity.git.autoStash": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-stash when switching branches with uncommitted changes."
+        },
+        "antigravity.git.confirmDestructive": {
+          "type": "boolean",
+          "default": true,
+          "description": "Confirm before destructive operations (hard reset, rollback)."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "node-forge": "^1.3.1"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "vscode": "^1.1.37"
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "package": "vsce package"
+  }
+}

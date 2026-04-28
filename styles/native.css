@@ -1,0 +1,275 @@
+/*
+ * Antigravity Git — Estilos nativos para Webviews
+ *
+ * Usa las variables CSS de VS Code para que la UI se sienta
+ * completamente nativa en temas claros, oscuros y de alto contraste.
+ *
+ * Importar en cualquier Webview:
+ *   <link rel="stylesheet" href="${webview.asWebviewUri(stylesUri)}">
+ */
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Tokens de diseño (mapeados a variables VS Code) ────────────────────────── */
+:root {
+  /* Fondo y texto */
+  --ag-bg:          var(--vscode-editor-background);
+  --ag-bg-alt:      var(--vscode-sideBar-background,        var(--vscode-editor-background));
+  --ag-fg:          var(--vscode-editor-foreground);
+  --ag-fg-muted:    var(--vscode-descriptionForeground);
+
+  /* Bordes */
+  --ag-border:      var(--vscode-panel-border,              #454545);
+  --ag-border-focus:var(--vscode-focusBorder,               #007fd4);
+
+  /* Acento (botones primarios) */
+  --ag-accent:      var(--vscode-button-background);
+  --ag-accent-fg:   var(--vscode-button-foreground);
+  --ag-accent-hover:var(--vscode-button-hoverBackground,    var(--vscode-button-background));
+
+  /* Botón secundario */
+  --ag-btn2-bg:     var(--vscode-button-secondaryBackground,transparent);
+  --ag-btn2-fg:     var(--vscode-button-secondaryForeground,var(--vscode-editor-foreground));
+
+  /* Inputs */
+  --ag-input-bg:    var(--vscode-input-background);
+  --ag-input-bd:    var(--vscode-input-border,              var(--ag-border));
+  --ag-input-fg:    var(--vscode-input-foreground,          var(--ag-fg));
+  --ag-placeholder: var(--vscode-input-placeholderForeground, #888);
+
+  /* Listas */
+  --ag-hover:       var(--vscode-list-hoverBackground);
+  --ag-selected:    var(--vscode-list-activeSelectionBackground);
+  --ag-selected-fg: var(--vscode-list-activeSelectionForeground);
+
+  /* Decoraciones Git */
+  --ag-git-added:     var(--vscode-gitDecoration-addedResourceForeground,    #81b88b);
+  --ag-git-modified:  var(--vscode-gitDecoration-modifiedResourceForeground, #e2c08d);
+  --ag-git-deleted:   var(--vscode-gitDecoration-deletedResourceForeground,  #c74e39);
+  --ag-git-untracked: var(--vscode-gitDecoration-untrackedResourceForeground,#73c991);
+  --ag-git-conflict:  var(--vscode-gitDecoration-conflictingResourceForeground, #e4676b);
+
+  /* Alertas */
+  --ag-error:       var(--vscode-inputValidation-errorBorder, #be1100);
+  --ag-error-fg:    var(--vscode-inputValidation-errorForeground, #f48771);
+  --ag-warning-bg:  var(--vscode-statusBarItem-warningBackground, #b45f03);
+
+  /* Tipografía */
+  --ag-font:        var(--vscode-font-family);
+  --ag-mono:        var(--vscode-editor-font-family, 'Cascadia Code', 'Fira Code', monospace);
+  --ag-fs:          var(--vscode-font-size, 13px);
+  --ag-fs-sm:       11px;
+  --ag-fs-xs:       10px;
+
+  /* Espaciado */
+  --ag-gap:   8px;
+  --ag-gap-l: 16px;
+  --ag-radius: 4px;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────────── */
+body {
+  background:  var(--ag-bg);
+  color:       var(--ag-fg);
+  font-family: var(--ag-font);
+  font-size:   var(--ag-fs);
+  line-height: 1.5;
+  padding:     var(--ag-gap-l);
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  margin-bottom: var(--ag-gap);
+}
+h2 { font-size: 14px; }
+h3 { font-size: var(--ag-fs); }
+
+p  { margin-bottom: var(--ag-gap); }
+hr { border: none; border-top: 1px solid var(--ag-border); margin: var(--ag-gap-l) 0; }
+
+/* ── Secciones ──────────────────────────────────────────────────────────────── */
+.ag-section {
+  padding-bottom: var(--ag-gap-l);
+  border-bottom:  1px solid var(--ag-border);
+  margin-bottom:  var(--ag-gap-l);
+}
+.ag-section:last-child { border-bottom: none; margin-bottom: 0; }
+
+.ag-header {
+  display: flex;
+  align-items: center;
+  gap: var(--ag-gap);
+  padding-bottom: var(--ag-gap);
+  border-bottom:  1px solid var(--ag-border);
+  margin-bottom:  var(--ag-gap-l);
+}
+.ag-header h2 { margin: 0; }
+
+/* ── Botones ─────────────────────────────────────────────────────────────────── */
+.ag-btn {
+  display:       inline-flex;
+  align-items:   center;
+  gap:           4px;
+  padding:       5px 14px;
+  border:        none;
+  border-radius: var(--ag-radius);
+  cursor:        pointer;
+  font-family:   var(--ag-font);
+  font-size:     var(--ag-fs);
+  font-weight:   500;
+  transition:    filter .15s, background .15s;
+  white-space:   nowrap;
+}
+
+.ag-btn--primary {
+  background: var(--ag-accent);
+  color:      var(--ag-accent-fg);
+}
+.ag-btn--primary:hover { filter: brightness(1.12); }
+
+.ag-btn--secondary {
+  background: var(--ag-btn2-bg);
+  color:      var(--ag-btn2-fg);
+  border:     1px solid var(--ag-border);
+}
+.ag-btn--secondary:hover { background: var(--ag-hover); }
+
+.ag-btn--danger {
+  background: transparent;
+  color:      var(--ag-error-fg);
+  border:     1px solid var(--ag-error);
+}
+.ag-btn--danger:hover { opacity: .85; }
+
+.ag-btn--sm { padding: 2px 9px; font-size: var(--ag-fs-sm); }
+.ag-btn--full { width: 100%; justify-content: center; }
+
+/* ── Inputs y textareas ──────────────────────────────────────────────────────── */
+.ag-input,
+.ag-textarea {
+  width:       100%;
+  background:  var(--ag-input-bg);
+  border:      1px solid var(--ag-input-bd);
+  color:       var(--ag-input-fg);
+  font-family: var(--ag-font);
+  font-size:   var(--ag-fs);
+  padding:     6px 8px;
+  border-radius: var(--ag-radius);
+  transition:  border-color .15s, outline .15s;
+}
+.ag-input:focus,
+.ag-textarea:focus {
+  outline:      1px solid var(--ag-border-focus);
+  border-color: var(--ag-border-focus);
+}
+.ag-input::placeholder,
+.ag-textarea::placeholder { color: var(--ag-placeholder); }
+
+.ag-textarea { resize: vertical; min-height: 64px; }
+
+.ag-label {
+  display:       block;
+  font-size:     var(--ag-fs-sm);
+  color:         var(--ag-fg-muted);
+  margin-bottom: 4px;
+}
+
+.ag-field { margin-bottom: var(--ag-gap); }
+
+/* ── Checkbox ────────────────────────────────────────────────────────────────── */
+.ag-checkbox { accent-color: var(--ag-accent); cursor: pointer; }
+
+/* ── Toolbar ─────────────────────────────────────────────────────────────────── */
+.ag-toolbar {
+  display:       flex;
+  gap:           var(--ag-gap);
+  margin-bottom: var(--ag-gap);
+}
+
+/* ── Lista de archivos (Staging Area) ────────────────────────────────────────── */
+.ag-file-list {
+  border:        1px solid var(--ag-border);
+  border-radius: var(--ag-radius);
+  max-height:    300px;
+  overflow-y:    auto;
+  margin-bottom: var(--ag-gap-l);
+  background:    var(--ag-bg-alt);
+}
+
+.ag-file-row {
+  display:     flex;
+  align-items: center;
+  gap:         var(--ag-gap);
+  padding:     6px 10px;
+  border-bottom: 1px solid var(--ag-border);
+  transition:  background .1s;
+  cursor:      pointer;
+}
+.ag-file-row:last-child { border-bottom: none; }
+.ag-file-row:hover      { background: var(--ag-hover); }
+
+.ag-file-path {
+  font-family:   var(--ag-mono);
+  font-size:     12px;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  white-space:   nowrap;
+  flex:          1;
+}
+
+/* ── Badges de estado Git ────────────────────────────────────────────────────── */
+.ag-badge {
+  font-size:   var(--ag-fs-xs);
+  font-weight: 700;
+  padding:     1px 5px;
+  border-radius: 3px;
+  min-width:   22px;
+  text-align:  center;
+  flex-shrink: 0;
+}
+.ag-badge--added     { color: var(--ag-git-added);     border: 1px solid var(--ag-git-added); }
+.ag-badge--modified  { color: var(--ag-git-modified);  border: 1px solid var(--ag-git-modified); }
+.ag-badge--deleted   { color: var(--ag-git-deleted);   border: 1px solid var(--ag-git-deleted); }
+.ag-badge--untracked { color: var(--ag-git-untracked); border: 1px solid var(--ag-git-untracked); }
+.ag-badge--conflict  { color: var(--ag-git-conflict);  border: 1px solid var(--ag-git-conflict); }
+.ag-badge--active    { background: var(--ag-accent);   color: var(--ag-accent-fg); }
+
+/* ── Tarjetas de cuenta ──────────────────────────────────────────────────────── */
+.ag-card {
+  display:       flex;
+  align-items:   center;
+  justify-content: space-between;
+  gap:           var(--ag-gap);
+  border:        1px solid var(--ag-border);
+  border-radius: 6px;
+  padding:       10px 14px;
+  margin-bottom: var(--ag-gap);
+  transition:    border-color .15s;
+}
+.ag-card--active { border-color: var(--ag-accent); }
+
+.ag-card__left  { display: flex; align-items: center; gap: 10px; }
+.ag-card__right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+.ag-provider-icon { font-size: 22px; line-height: 1; }
+.ag-username      { font-weight: 600; font-size: 13px; }
+.ag-meta          { font-size: var(--ag-fs-sm); color: var(--ag-fg-muted); margin-top: 2px; }
+
+/* ── Utilidades ──────────────────────────────────────────────────────────────── */
+.ag-flex        { display: flex; }
+.ag-flex-center { display: flex; align-items: center; }
+.ag-gap         { gap: var(--ag-gap); }
+.ag-ml-auto     { margin-left: auto; }
+.ag-text-muted  { color: var(--ag-fg-muted); }
+.ag-text-sm     { font-size: var(--ag-fs-sm); }
+.ag-text-xs     { font-size: var(--ag-fs-xs); }
+.ag-italic      { font-style: italic; }
+.ag-mono        { font-family: var(--ag-mono); }
+.ag-empty       { opacity: .55; font-style: italic; padding: 12px 0; }
+
+/* ── Scrollbar nativa del tema ───────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ag-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ag-fg-muted); }
